@@ -1,0 +1,13 @@
+* text=auto eol=lf
+*.wasm binary
+*.mp4 binary
+*.flac binary
+*.mp3 binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.woff2 binary
+docs/assets/fonts/*.txt -text -whitespace
+docs/play/*-LICENSE.txt -text -whitespace
+# Preserve the original art directions, including line-end spacing.
+source/art/prompts/*.txt -text -whitespace

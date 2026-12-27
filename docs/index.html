@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b292f">
+<title>Crumb Brigade · A tiny party RPG at an enormous banquet</title>
+<meta name="description" content="Parry a pea. Recruit the butter. Build a tiny party in this free, single-player idle RPG with 90 upgrades, tactical battles and a very important dinner.">
+<link rel="canonical" href="https://nearbycoder.github.io/crumb-brigade/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crumb Brigade">
+<meta property="og:description" content="A runaway heel of bread. A banquet to cross. One last plate to save.">
+<meta property="og:url" content="https://nearbycoder.github.io/crumb-brigade/">
+<meta property="og:image" content="https://nearbycoder.github.io/crumb-brigade/media/cover.jpg">
+<meta property="og:image:alt" content="Rusk and a brigade of tiny edible adventurers leap over a rolling green pea.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="assets/fonts/swash.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/art/feast.webp" as="image">
+<link rel="preload" href="assets/art/crest.webp" as="image">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="table.css">
+<script type="module" src="table.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#adventure">Skip to the adventure</a>
+<header class="mast">
+  <div class="align">
+    <a class="brand" href="#top"><img src="assets/art/swords.webp" width="47" height="47" alt="">Crumb Brigade</a>
+    <nav aria-label="Main">
+      <a href="#adventure">The adventure</a>
+      <a href="#brigade">Meet the crew</a>
+      <a href="#controls">How to play</a>
+    </nav>
+    <button class="service" type="button" data-menu aria-haspopup="dialog"><img src="assets/art/bell.webp" width="33" height="33" alt=""><span>Tonight’s </span>menu <svg viewBox="0 0 16 10" aria-hidden="true"><path d="m2 2 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-labelledby="title">
+    <div class="panorama"><img src="assets/art/feast.webp" fetchpriority="high" alt="Rusk, a tiny sourdough swordsman in a flying red scarf, vaults over a pea with his crew of butter, jam and pepper."></div>
+    <div class="floaters" aria-hidden="true"></div>
+    <div class="invitation">
+      <h1 id="title"><img src="assets/art/crest.webp" width="1609" height="977" alt="Crumb Brigade"></h1>
+      <p class="tagline">A tiny party at an enormous banquet.</p>
+      <div class="choices">
+        <a class="action hot" href="play/"><img src="assets/art/swords.webp" width="39" height="39" alt="">Play now</a>
+        <button class="action cool" type="button" data-watch aria-haspopup="dialog"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 8.8 22 15l-10 6.2Z" fill="currentColor"/></svg>Watch trailer</button>
+      </div>
+      <p class="smallprint">Free browser RPG <i></i> Single-player <i></i> No sign-in</p>
+      <p class="smallprint" id="padHints" hidden>A Select <i></i> B Back <i></i> Y Trailer <i></i> Start Play</p>
+    </div>
+  </section>
+  <div class="runner" aria-hidden="true"><span>✦</span></div>
+  <section class="course paper" id="adventure" aria-labelledby="adventureTitle">
+    <div class="spread">
+      <div class="intro">
+        <p class="eyebrow"><span></span>The adventure</p>
+        <h2 id="adventureTitle">Parry a pea.<br>Recruit the butter.</h2>
+        <p>You’re Rusk, the runaway heel of a sourdough loaf. Armed with a breadstick, round up the food that fell under the table. Someone’s missing supper, and the silver is coming down.</p>
+        <p>Fight for every crumb or let your crew take the watch. Cook up a new plan between battles, then leap back in to interrupt a boss.</p>
+        <div class="numbers" aria-label="Game features">
+          <span><b>90</b>upgrades</span><span><b>8</b>dishes</span><span><b>3</b>remixes</span>
+        </div>
+      </div>
+      <figure class="album" aria-label="Gameplay screenshots">
+        <button type="button" class="snapshot" data-zoom aria-haspopup="dialog">
+          <img class="shot" width="1920" height="1080" src="media/soup.jpg" loading="lazy" alt="Seer Pepper’s Fork Lightning hits the Pasta Serpent in the Soup Sea.">
+          <span class="expand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><span class="sr-only">Enlarge screenshot</span></span>
+        </button>
+        <figcaption class="transport">
+          <button type="button" data-slide="-1" aria-label="Previous screenshot">‹</button>
+          <span aria-live="polite" class="plateTitle"><b class="sceneName">Thunder over the Soup Sea</b><small class="frameNumber">4 of 8</small></span>
+          <button type="button" data-slide="1" aria-label="Next screenshot">›</button>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="cast" id="brigade" aria-labelledby="brigadeTitle">
+    <div class="stage">
+      <p class="eyebrow light"><span></span>The brigade<span></span></p>
+      <h2 id="brigadeTitle">Meet the misfits</h2>
+      <p class="sub">Choose a crewmate to hear their side of the story.</p>
+      <div class="actors">
+        <button type="button" data-actor="0" aria-pressed="true"><span class="sprite"><img loading="lazy" src="assets/art/pip.webp" alt=""></span><span>Rusk</span></button>
+        <button type="button" data-actor="1" aria-pressed="false"><span class="sprite"><img loading="lazy" src="assets/art/pat.webp" alt=""></span><span>Captain Pat</span></button>
+        <button type="button" data-actor="2" aria-pressed="false"><span class="sprite"><img loading="lazy" src="assets/art/jam.webp" alt=""></span><span>Bramble</span></button>
+        <button type="button" data-actor="3" aria-pressed="false"><span class="sprite"><img loading="lazy" src="assets/art/pepper.webp" alt=""></span><span>Seer Pepper</span></button>
+      </div>
+      <div class="monologue">
+        <button type="button" id="sample" aria-label="Play Rusk’s voice">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path class="playMark" d="m10 6 16 10-16 10Z"/><path class="stopMark" d="M7 7h18v18H7z"/></svg>
+        </button>
+        <div aria-live="polite"><blockquote id="quote">“They called me the heel. So I ran!”</blockquote><p id="role">Sourdough duelist · Turns a well-timed parry into a perfect hit.</p></div>
+      </div>
+      <audio id="castAudio" preload="none"></audio>
+    </div>
+  </section>
+  <section id="controls" class="paper lessons" aria-labelledby="lessonTitle">
+    <div class="spread">
+      <div class="intro">
+        <p class="eyebrow"><span></span>How to play</p>
+        <h2 id="lessonTitle">Mind the ring</h2>
+        <p>Move to the lit lane. Catch the bite as it enters the gold ring, or wait for the middle to land a perfect parry. Hold for easy catches. The first pea will wait.</p>
+        <p>Spend your first 42 crumbs on Double Bake. Clear eight peas to recruit Pat, then look for Watch Duty and Lane Scout in the Clockwork recipes.</p>
+        <div class="assists">
+          <img src="assets/art/heart.webp" width="49" height="49" alt="" loading="lazy">
+          <p>Play one-handed with Follow the lane. Turn on wider timing, half speed or reduced motion in Settings.</p>
+        </div>
+      </div>
+      <div class="controlGuide">
+        <div class="switches" role="group" aria-label="Show controls for">
+          <button type="button" data-input="touch" aria-pressed="true">Tap / click</button>
+          <button type="button" data-input="key" aria-pressed="false">Keyboard</button>
+          <button type="button" data-input="pad" aria-pressed="false">Gamepad</button>
+        </div>
+        <dl id="controlList">
+          <div><dt>Move</dt><dd>Tap a lane or use the arrows</dd></div>
+          <div><dt>Parry</dt><dd>Tap or hold Parry</dd></div>
+          <div><dt>Rally</dt><dd>Ring the full bell</dd></div>
+          <div><dt>Upgrades</dt><dd>Open Recipes</dd></div>
+          <div><dt>Settings</dt><dd>Pause in the top corner</dd></div>
+        </dl>
+        <p class="saveNote">Progress saves in this browser. Export a copy from Pause → Save &amp; restore. Earn up to an hour of crumbs away, or two with Deep Larder.</p>
+      </div>
+    </div>
+  </section>
+  <section class="lastCall" aria-label="Play the game">
+    <img src="assets/art/plate.webp" width="128" height="128" loading="lazy" alt="">
+    <h2>Save a plate for someone.</h2>
+    <a class="action hot" href="play/"><img src="assets/art/swords.webp" width="39" height="39" alt="">Play now</a>
+  </section>
+</main>
+<footer>
+  <div class="align">
+    <p>Made by <b>NearbyCoder</b></p>
+    <nav aria-label="More">
+      <button type="button" data-credits aria-haspopup="dialog">Credits</button>
+      <a href="https://github.com/nearbycoder/crumb-brigade">Source code</a>
+      <a href="https://buymeacoffee.com/nearbycoder">Buy me a coffee</a>
+    </nav>
+  </div>
+</footer>
+
+<dialog class="cinema" id="theatre" aria-labelledby="filmTitle">
+  <div class="dialogTop"><h2 id="filmTitle">Crumb Brigade <span>· Official trailer</span></h2><button class="close" data-close aria-label="Close trailer">×</button></div>
+  <video id="film" width="1280" height="720" controls playsinline preload="none" poster="media/poster.jpg" aria-label="Crumb Brigade gameplay trailer with English narration">
+    <source src="media/trailer-720p.mp4" type="video/mp4">
+    <track src="media/captions.vtt" kind="captions" srclang="en" label="English" default>
+  </video>
+  <div class="cinemaLinks"><a href="media/transcript.txt">Read transcript</a><button type="button" id="cc" aria-label="CC · English captions" aria-pressed="true" title="English captions">CC</button><a href="media/trailer.mp4" download>Download 1080p</a></div>
+</dialog>
+<dialog class="cinema" id="viewer" aria-label="Gameplay gallery">
+  <button class="close" data-close aria-label="Close gallery">×</button>
+  <img class="shot" width="1920" height="1080" alt="">
+  <div class="transport">
+    <button type="button" data-slide="-1" aria-label="Previous screenshot">‹</button>
+    <span class="plateTitle" aria-live="polite"><b class="sceneName"></b><small class="frameNumber"></small></span>
+    <button type="button" data-slide="1" aria-label="Next screenshot">›</button>
+  </div>
+</dialog>
+<dialog class="paper card" id="menu" aria-labelledby="menuTitle">
+  <button class="close" data-close aria-label="Close menu">×</button>
+  <div class="tasting">
+    <p class="eyebrow"><span></span>Table for one<span></span></p>
+    <h2 id="menuTitle">Tonight’s menu</h2>
+    <nav aria-label="Tonight’s menu">
+      <a href="play/"><span>Main course</span><b>Play now</b></a>
+      <button type="button" data-watch><span>Preview</span><b>Watch trailer</b></button>
+      <a href="#adventure"><span>Starters</span><b>The adventure</b></a>
+      <a href="#brigade"><span>Company</span><b>Meet the crew</b></a>
+      <a href="#controls"><span>House rules</span><b>How to play</b></a>
+      <button type="button" data-credits><span>Chef’s thanks</span><b>Credits</b></button>
+    </nav>
+    <div class="secret">
+      <h3>A rather particular order</h3>
+      <p id="riddle">Toast for a throne, jam for a cushion, butter for a footrest. His Majesty rolls in last.</p>
+      <div class="ingredients" role="group" aria-label="Put in an order" aria-describedby="riddle">
+        <button data-food="jam" type="button"><img src="assets/art/jam.webp" alt="">Jam</button>
+        <button data-food="pea" type="button"><img src="assets/art/pea.webp" alt="">Pea</button>
+        <button data-food="toast" type="button"><img src="assets/art/pip.webp" alt="">Toast</button>
+        <button data-food="butter" type="button"><img src="assets/art/pat.webp" alt="">Butter</button>
+      </div>
+      <p id="ticket" role="status">Tap the ingredients in order.</p>
+    </div>
+  </div>
+</dialog>
+<dialog class="paper card" id="order" aria-labelledby="kingTitle">
+  <button class="close" data-close aria-label="Close order">×</button>
+  <img id="royalArt" alt="The pea, eyes closed in glee, sits on a toast throne with a ruby jam cushion and butter footstool." width="1536" height="1024">
+  <div class="tasting">
+    <h2 id="kingTitle">Long live King Pea!</h2>
+    <p>His Majesty thanks you for the furniture. He has eaten most of it.</p>
+    <a href="play/#royal-pea" class="action hot">Play with a crowned pea</a>
+  </div>
+</dialog>
+<dialog class="paper card" id="credits" aria-labelledby="creditsTitle">
+  <button class="close" data-close aria-label="Close credits">×</button>
+  <div class="tasting">
+    <p class="eyebrow"><span></span>From the kitchen<span></span></p>
+    <h2 id="creditsTitle">Credits</h2>
+    <p>Created by NearbyCoder with OpenAI Codex. The game runs on a Blood simulation compiled to WebAssembly, with hand-rigged animation in the browser.</p>
+    <p>Original art made with ImageGen. Original chamber music, character voices, narration and effects made with Sound.</p>
+    <p>Featuring Rusk, Captain Pat, Bramble, Seer Pepper, the Silver Cloche and Bea. Typeset in Fraunces, Nunito and Berkshire Swash.</p>
+    <p>Code under MIT. Original media under CC BY 4.0 where rights permit. The fonts use the SIL Open Font License.</p>
+    <a href="https://github.com/nearbycoder/crumb-brigade#credits-and-licenses">Source and licenses</a>
+  </div>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,47 @@
+Crumb Brigade
+Official gameplay trailer · English · 48 seconds
+
+NARRATION AND SOUND
+
+00:00  [Plucked strings]
+       Here, we observe a small heel of sourdough,
+00:03  defending itself with a breadstick.
+00:05  [Swish, crunch]
+00:06  Against a pea.
+00:07  [Woodwinds join in]
+00:08  A promising start.
+00:10  Every crumb you catch can teach the little fellow something new.
+00:13  [Chime, then crunch]
+00:15  And under this table, even the butter has a plan.
+00:18  [Butter slides]
+00:19  Slide them into the jam.
+00:21  Add a pinch of pepper, and stand well back.
+00:23  [Forks crackle]
+00:24  Let your brigade take the watch while you cook up trouble.
+00:28  [A pot bubbles over the strings]
+00:30  Across the Soup Sea,
+00:32  high above the Pastry Cliffs,
+00:34  there’s a place at the table that’s always empty.
+00:38  [A metallic clang]
+00:39  Can you get there before the silver comes down?
+00:41  [Crackle, then chimes]
+00:43  Crumb Brigade.
+00:44  Save a plate for someone.
+00:46  [Music fades]
+
+ON SCREEN
+
+00:00  In a sunlit dining hall, a heel of bread with a long red scarf brandishes a breadstick and parries a rolling green pea.
+00:03  In the Crumb Run, Rusk waits for the pea to reach the gold ring. Perfect! Six crumbs fly into the purse.
+00:08  Rusk jumps lanes to intercept another pea.
+00:10  In a book of 90 recipes, the player spends 42 crumbs on Double Bake to raise parry power from 12 to 18. The breadstick glints.
+00:15  Captain Pat joins the party and sets sail on a stolen butter knife.
+00:18  Pat and Bramble slide a trail of butter into a Jam Trap beneath the Egg Baron.
+00:21  Seer Pepper sneezes. A well-timed parry summons Fork Lightning over the Pasta Serpent.
+00:24  An automatic parry interrupts a bite. In the kitchen the player cooks a pot of Storm Broth.
+00:30  The crew battles on waves of soup, then rallies against the Duchess among towering pink cakes.
+00:34  Beyond the tiny brigade, candlelight falls on one empty chair. A folded napkin waits on its plate.
+00:38  A sweeping silver serving dome turns the lane red. Rusk interrupts the attack and lightning strikes the Cloche.
+00:42  Four friends hurry toward a glowing oven. Rusk holds a heaped plate overhead. The title reads “Crumb Brigade” and “Play free in your browser”.
+
+Play at https://nearbycoder.github.io/crumb-brigade/play/

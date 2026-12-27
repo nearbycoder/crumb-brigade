@@ -1,0 +1,43 @@
+{
+  "name": "crumb-brigade",
+  "version": "1.0.0",
+  "description": "A tiny party RPG across an enormous dinner table",
+  "homepage": "https://nearbycoder.github.io/crumb-brigade/",
+  "repository": "github:nearbycoder/crumb-brigade",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "sh tools/blood.sh && node tools/schema.mjs",
+    "lint": "sh tools/blood.sh lint",
+    "fonts": "node tools/fonts.mjs",
+    "art": "sh tools/paint.sh",
+    "sound": "node tools/sound.mjs",
+    "assets": "npm run fonts && npm run art && npm run sound",
+    "press": "node tools/press.mjs",
+    "capture": "node tools/capture.mjs",
+    "stills": "node tools/stills.mjs",
+    "trailer": "node tools/trailer.mjs",
+    "film": "npm run capture && npm run stills && npm run trailer",
+    "start": "node tools/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "benchmark": "node tests/bench.mjs",
+    "qa": "node tests/browser.mjs",
+    "qa:layout": "node tests/stages.mjs",
+    "qa:pantry": "node tests/pantry.mjs",
+    "qa:journey": "node tests/campaign.mjs",
+    "qa:axe": "node tests/accessibility.mjs --site",
+    "qa:media": "node tests/media.mjs",
+    "qa:site": "node tests/release.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/fraunces": "6.0.1",
+    "@fontsource-variable/nunito": "6.0.1",
+    "@fontsource/berkshire-swash": "6.0.0",
+    "axe-core": "4.14.1",
+    "playwright": "1.66.1"
+  }
+}

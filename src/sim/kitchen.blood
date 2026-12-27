@@ -1,0 +1,150 @@
+// Dishes use 1-based IDs. A new recipe is permanent and can be served
+// for free. Loadout records store three positions, two dishes and an order mask.
+// @dish Duelist's Toast | swords | Add 45% of Rusk's base power to every strike.
+// @dish Slippery Scone | pat | Bramble detonates butter for 3 hits, or 5 with Jam Trap.
+// @dish Storm Broth | pepper | Rally primes a sneeze. Lightning works without the node and gains one hit.
+// @dish Heart Stew | pot | Gain 25 heart and 18 shield capacity. Recover 5 hearts every 5 s.
+// @dish Picnic Basket | crumbs | Add 30 points to crumb yield. Each boss drops 8 more spice.
+// @dish Quick Pickle | map | Companions attack 160 ms sooner, and always in reverse lane order.
+// @dish Stale Pudding | recruit | Blocked bites shed a recruit. Start every new wave with 2 more.
+// @dish High Tea | bell | Deal 5% more damage per combo link, up to 75% at 15.
+
+priv fn recipe_cost(id: i32) -> i32 {
+    match id {
+        1 => 4
+        2 => 7
+        3 => 10
+        4 => 8
+        5 => 13
+        6 => 17
+        7 => 22
+        8 => 36
+        _ => 0
+    }
+}
+
+priv fn recipe_need(id: i32) -> i32 {
+    match id {
+        1 => 1
+        2 => 3
+        3 => 6
+        4 => 5
+        5 => 7
+        6 => 9
+        7 => 11
+        8 => 14
+        _ => 99
+    }
+}
+
+@export("game_recipe")
+pub fn game_recipe(id: i32, field: i32) -> i32 {
+    if field == 0 { recipe_cost(id) } else { recipe_need(id) }
+}
+
+@export("game_cook")
+pub fn game_cook(mut s: Game, id: i32) -> i32 {
+    if id < 1 || id > 8 || s.farthest < recipe_need(id) || s.spice < recipe_cost(id) { return 0 }
+    let pos = (id - 1).to_u64()
+    if s.crafted[pos] != 0 { return 0 }
+    s.crafted[pos] = 1
+    s.spice -= recipe_cost(id)
+    if s.meal == 0 { s.meal = id } else if s.side == 0 && s.farthest >= 10 { s.side = id }
+    log_event(mut s, 18, id, 0, 0)
+    1
+}
+
+priv fn owned(s: Game, id: i32) -> bool {
+    id == 0 || (id > 0 && id <= 8 && s.crafted[(id - 1).to_u64()] == 1)
+}
+
+priv fn update_dishes(mut s: Game, main_dish: i32, side_dish: i32) {
+    s.meal = main_dish
+    s.side = side_dish
+    s.heart = smaller(max_heart(s), s.heart)
+    s.shield = smaller(max_shield(s), s.shield)
+}
+
+@export("game_serve")
+pub fn game_serve(mut s: Game, id: i32, place: i32) -> i32 {
+    if !owned(s, id) || place < 0 || place >= sim_stat(s, 16) { return 0 }
+    let a = s.meal
+    let b = s.side
+    if place == 0 {
+        if id == b && id > 0 { b = a }
+        a = id
+    } else {
+        if id == a && id > 0 { a = b }
+        b = id
+    }
+    update_dishes(mut s, a, b)
+    1
+}
+
+@export("game_position")
+pub fn game_position(mut s: Game, person: i32, destination: i32) -> i32 {
+    if person < 1 || person > s.allies || destination < 0 || destination > 2 { return 0 }
+    let j = destination.to_u64()
+    for i in 0..3 {
+        if s.team[i] == person {
+            s.team[i] = s.team[j]
+            s.team[j] = person
+            return 1
+        }
+    }
+    0
+}
+
+priv fn pack_orders(s: Game) -> i32 { s.auto_guard + 2 * s.auto_lane + 4 * s.auto_burst }
+
+@export("game_preset")
+pub fn game_preset(mut s: Game, index: i32, write: i32) -> i32 {
+    if index < 0 || index > 2 || s.farthest < 1 { return 0 }
+    let pos = (index * 6).to_u64()
+    if write == 1 {
+        for i in 0..3 { s.presets[pos + i] = s.team[i] }
+        s.presets[pos + 3] = s.meal
+        s.presets[pos + 4] = s.side
+        s.presets[pos + 5] = pack_orders(s)
+    } else {
+        if s.presets[pos] == 0 { return 0 }
+        for i in 0..3 { s.team[i] = s.presets[pos + i] }
+        let a = s.presets[pos + 3]
+        let b = s.presets[pos + 4]
+        update_dishes(mut s, a, b)
+        let mask = s.presets[pos + 5]
+        s.auto_guard = mask % 2
+        s.auto_lane = (mask / 2) % 2
+        s.auto_burst = mask / 4
+    }
+    1
+}
+
+@export("game_option")
+pub fn game_option(mut s: Game, id: i32, value: i32) -> i32 {
+    if value < 0 || value > 1 { return 0 }
+    match id {
+        0 => s.auto_guard = value
+        1 => s.auto_lane = value
+        2 => s.auto_burst = value
+        3 => s.assist = value
+        4 => s.careful = value
+        5 => s.guide = value
+        _ => return 0
+    }
+    1
+}
+
+// No campaign completion offscreen. Players see new story and bosses in person.
+@export("game_offline")
+pub fn game_offline(mut s: Game, elapsed: i32) -> i32 {
+    let credited = smaller(larger(0, elapsed), sim_stat(s, 10))
+    s.seconds = credited
+    s.offline = idle_rate(s) * credited / 60
+    s.offline_spice = if s.offline > 0 && has(s, 59) { credited / 300 } else { 0 }
+    let gain = s.offline
+    let extra = s.offline_spice
+    credit(mut s, gain)
+    spice_up(mut s, extra)
+    gain
+}

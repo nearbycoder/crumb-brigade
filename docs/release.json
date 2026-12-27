@@ -1,0 +1,28 @@
+{
+  "title": "Crumb Brigade",
+  "slug": "crumb-brigade",
+  "play": "play/",
+  "repo": "https://github.com/nearbycoder/crumb-brigade",
+  "cover": "media/cover.jpg",
+  "screenshots": [
+    "media/pea.jpg",
+    "media/recipes.jpg",
+    "media/baron.jpg",
+    "media/soup.jpg",
+    "media/kitchen.jpg",
+    "media/pastry.jpg",
+    "media/midnight.jpg",
+    "media/silver.jpg"
+  ],
+  "trailer": "media/trailer-720p.mp4",
+  "trailerHD": "media/trailer.mp4",
+  "poster": "media/poster.jpg",
+  "captions": "media/captions.vtt",
+  "transcript": "media/transcript.txt",
+  "voice": "assets/audio/pip1.mp3",
+  "voiceText": "En garde, garden pea!",
+  "voiceName": "Rusk",
+  "wasm": "play/game.wasm",
+  "upgradeCount": 90,
+  "tagline": "A tiny party at an enormous banquet."
+}

@@ -1,0 +1,312 @@
+// Each chapter of the recipe book forks into two parallel paths. You can cross
+// over at the root and either path opens the capstone. Prices never inflate
+// after purchase, so a whole-branch refund is exact, even across remixes.
+// The @... comments are display copy, extracted by tools/schema.mjs.
+// @branch Breadstick | swords | Parry harder and reward precision.
+// @node Double Bake | Rusk gains 6 base power on every parry.
+// @node Flint Crust | Perfect parries hit for 200% instead of 150%.
+// @node Long Reach | Add 80 ms to the catch window and 60 ms to perfect timing.
+// @node Crumb Volley | Every third manual parry fires a second, full-power shot.
+// @node Side Cut | Catch a bite one lane away at 60% power. Direct hits still pay more.
+// @node Serrated Edge | Add 30% of base power to every strike.
+// @node Hot Cross | Swap into a parry within 0.6 s to deal 50% more damage.
+// @node Bell Ringer | A perfect parry during a warning deals two extra strikes.
+// @node Crust Echo | Successful lane swaps leave a second strike that lands 0.4 s later.
+// @node Gilded Riposte | Finish a foe below 15% health with a manual parry, even a boss.
+
+// @branch Butter | pat | Slide foes and sheen the whole field.
+// @node Slick Deck | Pat leaves a butter slick for 4 s instead of 2 s.
+// @node Slow Churn | Slicks give Rusk another 120 ms to catch a bite.
+// @node Salt Spray | Pat's knife scatters 3 extra crumbs per course number on a lane match.
+// @node Brown Butter | Pat deals 75% more damage against a jammed target.
+// @node Slip Cover | Pat's attacks grant 5 shield if Rusk shares the lane.
+// @node Hot Skillet | A parry on butter sets it alight, burning for 3 s.
+// @node Knife Ride | Swapping onto Pat grants 2 s of butter. Once per incoming bite.
+// @node Rolling Boil | Burning deals a full crew strike each second instead of half.
+// @node Soft Landing | Pat heals 5 hearts on the bottom lane with each attack.
+// @node Golden Tide | Double the damage of Pat’s knife in every lane.
+
+// @branch Preserves | jam | Set a trap or catch dinner in syrup.
+// @node Sticky Business | Bramble's jam lasts 4 s instead of 2 s.
+// @node Jam Trap | Jam landing on butter detonates for three crew strikes.
+// @node Sugar Coat | Every Bramble attack restores 4 hearts.
+// @node Second Helping | Jam Trap grants 14 extra rally charge.
+// @node Safe Keeping | Jammed foes deal half their usual heart damage.
+// @node Pectin Punch | Perfect parries burst jam for two extra crew strikes.
+// @node Pot Luck | Each finish on a jammed foe grants 1 spice.
+// @node Ruby Reserve | Jam Trap adds a delayed echo worth two crew strikes.
+// @node Cork Wall | Bramble puts up 12 shield when she catches the target lane.
+// @node Flood the Table | Each new rival starts in jam for 3.6 s. Pair with Pectin Punch.
+
+// @branch Pepper | pepper | Turn a sneeze into a thunderstorm.
+// @node Fresh Grind | Pepper primes a sneeze for 4 s instead of 2 s.
+// @node Fork Lightning | A parry after a sneeze calls down lightning for three crew strikes.
+// @node Dust Cloud | A sneeze makes perfect parries easier by 100 ms.
+// @node Live Wire | Fork Lightning adds 20 rally charge.
+// @node Pepper Mill | Pepper hits twice when Rusk is in the same lane.
+// @node Storm Cellar | Each lightning bolt primes another sneeze for 1.5 s.
+// @node Achoo! | A sneeze on burning butter triples Pepper's base hit.
+// @node Silver Conductor | Fork Lightning deals double damage to bosses.
+// @node Static Cling | Pepper striking jam releases lightning for two crew strikes.
+// @node Thunderhead | Every third time Pepper acts, he calls down four extra hits.
+
+// @branch Stale Armor | shield | Grow a guard of breakaway crumbs.
+// @node Yesterday's Loaf | Gain 20 shield capacity. Start each course with 18 shield.
+// @node Hard Tack | Add 35 maximum hearts and heal the difference now.
+// @node Little Levies | A blocked bite sheds a crumb recruit. Each fights every 2 s.
+// @node Crust Rampart | Add another 36 shield capacity. A perfect parry grants 8 shield.
+// @node Boot Camp | Recruits hit for half crew power each instead of one quarter.
+// @node Morning Toast | Gain 8 shield every 5 s, even during boss fights.
+// @node Big Family | Add two spaces for crumb recruits.
+// @node Last Crust | Once per course, recover half your hearts instead of fainting.
+// @node Fresh Batch | Two recruits join at the start of each new course.
+// @node Crumb Cavalry | Recruits attack twice as often. Rally calls one more to the ranks.
+
+// @branch Pantry | crumbs | Harvest more between adventures.
+// @node Wide Pockets | Add 25 percentage points to crumb yield, even offline.
+// @node Sweeper | Add the course number to the base crumbs from each manual parry.
+// @node Spice Trade | Every fourth victory pays 2 more spice.
+// @node Baker's Dozen | Every 13th parry grants an extra normal foe's bounty.
+// @node Night Shift | Add 55% to the base offline rate.
+// @node Shiny Sifter | Add 15 more percentage points to all crumb yields.
+// @node Deep Larder | Store up to 2 hours of offline crumbs instead of 1 hour.
+// @node Golden Rain | A perfect parry on a warning grants a normal foe's bounty.
+// @node Royal Tithe | Boss bounties rise from 9 to 15 times normal.
+// @node Overnight Rise | Add another 65% to base offline income and earn 1 spice per 5 min away.
+
+// @branch Clockwork | bell | Put the brigade on watch.
+// @node Watch Duty | Auto-parry in Rusk's lane for 60% power. Manual play takes priority.
+// @node Lane Scout | Auto-move Rusk to the incoming lane just before the catch.
+// @node Whetstone | Raise auto-parry damage from 60% to 85%.
+// @node Signal Corps | Watch Duty can interrupt boss warnings, too.
+// @node Steam Engine | Every fifth auto-parry lands as a full perfect hit.
+// @node Dinner Gong | Trigger rally automatically at full charge unless you switch it off.
+// @node Quiet Hours | Auto-parries add 7 extra rally charge.
+// @node Wait for It | Auto-rally saves its charge for a warning against a boss.
+// @node Second Watch | Every third auto-parry also sends an echo for one full strike.
+// @node Clockwork Heart | Auto-parries deal 40% more damage and restore 3 hearts.
+
+// @branch Formation | map | Make every position a choice.
+// @node All Aboard | Add 4 base power to every companion and combo hit.
+// @node Quick March | Take 140 ms off the interval between crew attacks.
+// @node Take Point | Top-lane crew land an extra half hit.
+// @node Center Stage | Middle-lane crew earn 10 rally charge per attack.
+// @node Stern Guard | Bottom-lane crew give 6 shield per attack.
+// @node In Step | Raise crew attack power by 25% of base.
+// @node Crossfire | If Rusk and a companion meet the bite together, double the companion hit.
+// @node Passing Plates | Each full three-person cycle pays one spice.
+// @node Second Wind | A full cycle restores 12 hearts if any shield remains.
+// @node Flying Colors | Take a further 160 ms off each crew attack interval.
+
+// @branch Rally | heart | Master the burst and break a sweep.
+// @node Loose Formation | Rally deals 3 strikes instead of 2.2 and another 2 crew hits.
+// @node Early Warning | Gain another 60 ms of perfect timing on a telegraphed attack.
+// @node Bold Entrance | Start each course with at least 50 rally charge.
+// @node Counterweight | Interrupts restore 12 hearts and 12 shield.
+// @node Full Steam | Rally ignites the cooking oil for 4 s, even without Pat.
+// @node Rolling Thunder | Interrupts grant 25 extra rally charge.
+// @node Encore | Every second rally leaves an echo worth two Rusk strikes.
+// @node Out of Order | Interrupting a warning exposes the boss for 5 s instead of 2 s.
+// @node Side Dish | Rally deals an extra two crew strikes per equipped dish.
+// @node Full Banquet | Rally now deals four Rusk strikes. Earn 1 spice and a full shield.
+
+@export("game_need")
+pub fn game_need(id: i32) -> i32 { sim_need(id) }
+
+priv fn sim_need(id: i32) -> i32 {
+    if id < 0 || id >= 90 { return 99 }
+    let branch = id / 10
+    let first = match branch { 1 => 1, 2 => 3, 3 => 6, 4 => 1, 6 => 1, 7 => 1, 8 => 2, _ => 0 }
+    let tier = match id % 10 { 0 => 0, 1 => 1, 2 => 1, 3 => 4, 4 => 4, 5 => 7, 6 => 7, 7 => 11, 8 => 11, _ => 15 }
+    larger(first, tier)
+}
+
+@export("game_parent")
+pub fn game_parent(id: i32) -> i32 { sim_parent(id) }
+
+priv fn sim_parent(id: i32) -> i32 {
+    if id < 0 || id >= 90 { return -1 }
+    match id % 10 { 0 => -1, 1 => id - 1, _ => id - 2 }
+}
+
+priv fn unlocked(s: Game, id: i32) -> bool {
+    let parent = sim_parent(id)
+    parent < 0 || has(s, parent.to_u64()) || (id % 10 == 9 && has(s, (parent + 1).to_u64()))
+}
+
+@export("game_price")
+pub fn game_price(id: i32) -> i32 { sim_price(id) }
+
+// Preview a permanent change without buying it or triggering a one-off effect.
+@export("game_preview")
+pub fn game_preview(mut s: Game, id: i32, stat: i32) -> i32 {
+    if id < 0 || id >= 90 { return 0 }
+    let pos = id.to_u64()
+    let previous = s.levels[pos]
+    s.levels[pos] = 1
+    let value = sim_stat(s, stat)
+    s.levels[pos] = previous
+    value
+}
+
+priv fn sim_price(id: i32) -> i32 {
+    if id < 0 || id >= 90 { return 0 }
+    let branch = id / 10
+    let n = id % 10
+    let base = match n {
+        0 => 42
+        1 => 78
+        2 => 84
+        3 => 175
+        4 => 195
+        5 => 460
+        6 => 510
+        7 => 1060
+        8 => 1180
+        _ => 2400
+    }
+    let offset = match branch { 2 => 42, 3 => 120, 4 => 8, 5 => 12, 6 => 30, 7 => 14, 8 => 25, _ => 0 }
+    base + offset
+}
+
+// 0 available, 1 already learned, 2 farther along the journey, 3 missing prerequisite, 4 short of crumbs.
+@export("game_offer")
+pub fn game_offer(s: Game, id: i32) -> i32 { sim_offer(s, id) }
+
+priv fn sim_offer(s: Game, id: i32) -> i32 {
+    if id < 0 || id >= 90 { return -1 }
+    if has(s, id.to_u64()) { return 1 }
+    if s.farthest < sim_need(id) { return 2 }
+    if !unlocked(s, id) { return 3 }
+    if s.crumbs < sim_price(id) { return 4 }
+    0
+}
+
+@export("game_buy")
+pub fn game_buy(mut s: Game, id: i32) -> i32 { sim_buy(mut s, id) }
+
+priv fn sim_buy(mut s: Game, id: i32) -> i32 {
+    if sim_offer(s, id) != 0 { return 0 }
+    s.crumbs -= sim_price(id)
+    s.levels[id.to_u64()] = 1
+    match id {
+        40 => guard(mut s, 18)
+        41 => heal(mut s, 35)
+        48 => recruit(mut s, 2)
+        60 => s.auto_guard = 1
+        61 => s.auto_lane = 1
+        65 => s.auto_burst = 1
+        82 => s.burst = larger(50, s.burst)
+        _ => {}
+    }
+    log_event(mut s, 11, id, 0, 0)
+    1
+}
+
+// @rank Honing | swords | +4 base parry power
+// @rank Family Style | pat | +3 base crew power
+// @rank Fortitude | heart | +7 maximum hearts
+// @rank Harvest | crumbs | +5 points of crumb yield
+// @rank Tempo | bell | Every two ranks save 20 ms per crew turn
+// @rank Barracks | recruit | Every four ranks add one crumb recruit slot
+@export("game_rank_price")
+pub fn game_rank_price(s: Game, id: i32) -> i32 { sim_rank_price(s, id) }
+
+priv fn sim_rank_price(s: Game, id: i32) -> i32 {
+    if id < 0 || id >= 6 || s.farthest < 1 { return 0 }
+    rank_cost(id, s.ranks[id.to_u64()])
+}
+
+priv fn rank_cost(id: i32, rank: i32) -> i32 {
+    if rank >= 40 { return 0 }
+    38 + rank * 23 + rank * rank * 5 + 8 * id
+}
+
+// A batch uses the same marginal prices as buying ranks one at a time.
+// Field 0 is total cost, 1 is quantity, 2 shows the resulting attribute.
+@export("game_quote")
+pub fn game_quote(mut s: Game, id: i32, count: i32, field: i32) -> i32 {
+    if id < 0 || id >= 6 || count < 1 || count > 40 || s.farthest < 1 { return 0 }
+    let pos = id.to_u64()
+    let rank = s.ranks[pos]
+    let price = 0i32
+    let qty = 0i32
+    while qty < count {
+        let cost = rank_cost(id, rank + qty)
+        if cost == 0 || (qty > 0 && price + cost > s.crumbs) { break }
+        price += cost
+        qty += 1
+    }
+    if field == 1 { return qty }
+    if field == 2 {
+        let stats: [i32; 6] = [0, 1, 2, 6, 7, 11]
+        s.ranks[pos] = rank + qty
+        let value = sim_stat(s, stats[pos])
+        s.ranks[pos] = rank
+        return value
+    }
+    price
+}
+
+@export("game_rank")
+pub fn game_rank(mut s: Game, id: i32, count: i32) -> i32 { sim_rank(mut s, id, count) }
+
+priv fn sim_rank(mut s: Game, id: i32, count: i32) -> i32 {
+    if id < 0 || id >= 6 || count < 1 || count > 40 { return 0 }
+    let bought = 0i32
+    while bought < count {
+        let cost = sim_rank_price(s, id)
+        if cost == 0 || s.crumbs < cost { break }
+        s.crumbs -= cost
+        s.ranks[id.to_u64()] += 1
+        if id == 2 { heal(mut s, 7) }
+        bought += 1
+    }
+    if bought > 0 { log_event(mut s, 11, 90 + id, bought, 0) }
+    bought
+}
+
+@export("game_refund")
+pub fn game_refund(s: Game, branch: i32) -> i32 { sim_refund(s, branch) }
+
+priv fn sim_refund(s: Game, branch: i32) -> i32 {
+    if branch < 0 || branch > 9 { return 0 }
+    let total = 0i32
+    if branch == 9 {
+        for i in 0..6 {
+            let n = s.ranks[i]
+            for j in 0..n.to_u64() {
+                let k = j.to_i32()
+                total += rank_cost(i.to_i32(), k)
+            }
+        }
+    } else {
+        for i in 0..10 {
+            let id = branch * 10 + i.to_i32()
+            if has(s, id.to_u64()) { total += sim_price(id) }
+        }
+    }
+    total
+}
+
+@export("game_respec")
+pub fn game_respec(mut s: Game, branch: i32) -> i32 { sim_respec(mut s, branch) }
+
+priv fn sim_respec(mut s: Game, branch: i32) -> i32 {
+    let total = sim_refund(s, branch)
+    if total == 0 { return 0 }
+    let previous_max = max_heart(s)
+    if branch == 4 && has(s, 40) { s.shield = larger(0, s.shield - 18) }
+    s.crumbs = add(s.crumbs, total)
+    if branch == 9 {
+        for i in 0..6 { s.ranks[i] = 0 }
+    } else {
+        for i in 0..10 { s.levels[branch.to_u64() * 10 + i] = 0 }
+    }
+    // Reverse the immediate health gain too. Refunding and rebuying cannot
+    // act as a free healing potion in the middle of a boss fight.
+    s.heart = larger(1, s.heart + max_heart(s) - previous_max)
+    s.shield = smaller(max_shield(s), s.shield)
+    s.minions = if dish(s, 7) || has(s, 42) || has(s, 48) || has(s, 49) { smaller(s.minions, sim_stat(s, 11)) } else { 0 }
+    total
+}

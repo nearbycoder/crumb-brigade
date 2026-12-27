@@ -1,0 +1,296 @@
+{
+  "pip": {
+    "seconds": 25.5,
+    "seed": 26015,
+    "caption": {
+      "description": "Act a very small runaway hero of a swashbuckling story, full of bravado. Each line is a complete and separate game cue. Let each little punchline land, grow gentle on the last three lines. Close clean dry studio recording of one performer. Silence between lines, no music, background noise or effects.",
+      "language": "English"
+    },
+    "transcript": [
+      {
+        "start": 0.3,
+        "end": 3.2,
+        "text": "[indignant then amused] They called me the heel. So I ran!"
+      },
+      {
+        "start": 4,
+        "end": 5.6,
+        "text": "[bold] En garde, garden pea!"
+      },
+      {
+        "start": 6.3,
+        "end": 7.8,
+        "text": "[triumphant] Ha! Have a crunch!"
+      },
+      {
+        "start": 8.6,
+        "end": 10.3,
+        "text": "[rallying the troops] Brigade! To me!"
+      },
+      {
+        "start": 11,
+        "end": 14.4,
+        "text": "[wry] This is a perfectly respectable sword."
+      },
+      {
+        "start": 15.2,
+        "end": 17.9,
+        "text": "[suddenly thoughtful] Who sets a place for nobody?"
+      },
+      {
+        "start": 18.6,
+        "end": 21.1,
+        "text": "[quietly resolved] Then we'll take supper to her."
+      },
+      {
+        "start": 21.9,
+        "end": 24.7,
+        "text": "[cheerful, tender] There's always room for one more."
+      }
+    ]
+  },
+  "pat": {
+    "seconds": 21.5,
+    "seed": 26047,
+    "caption": {
+      "description": "A single speaker, big smile, telling a slow and playful anecdote about a daring sea voyage. Natural conversational voice, only one speaker, consistent across the recording, give each sentence its own breath. Close clean dry studio recording of one performer. Silence between lines, no music, background noise or effects.",
+      "language": "English"
+    },
+    "transcript": [
+      {
+        "start": 0.2,
+        "end": 20.5,
+        "text": "Pat. Captain Pat. I commandeered this knife! Mind the butter! Next stop, jam! First time I've sailed anything bigger than toast. Truth is, I melt a bit when I'm scared. Look at that! I made us a way across!"
+      }
+    ]
+  },
+  "jam": {
+    "seconds": 20.8,
+    "seed": 26023,
+    "caption": {
+      "description": "A single speaker, confident and humorous, telling a playful anecdote. A warm grin behind every word. Slow down a bit to allow a short pause after each sentence. Close clean dry studio recording of one performer. Silence between lines, no music, background noise or effects.",
+      "language": "English"
+    },
+    "transcript": [
+      {
+        "start": 0.25,
+        "end": 19.8,
+        "text": "I'm Bramble. And I am very hard to get rid of. Stick around! Butter them up, I'll do the rest! They put me in a jar to keep me good. I was good. Just bored. Hold on, sugar. Nobody slips through the cracks."
+      }
+    ]
+  },
+  "pepper": {
+    "seconds": 22.5,
+    "seed": 26052,
+    "caption": {
+      "description": "A single speaker telling a fond anecdote slowly, giving each sentence its own breath. Slightly pompous and grinning. Natural conversational pitch. Consistent sound and tone throughout. Close clean dry studio recording of one performer. Silence between lines, no music, background noise or effects.",
+      "language": "English"
+    },
+    "transcript": [
+      {
+        "start": 0.3,
+        "end": 21.7,
+        "text": "Sir Pepper, knight of the four-pronged fork. It's only a little sneeze. By fork and thunder! One sneeze, and out went all the birthday candles. It wasn't even my birthday. I suppose a little noise can be a wonderful thing."
+      }
+    ]
+  },
+  "narration": {
+    "seconds": 48,
+    "seed": 26073,
+    "caption": {
+      "description": "One continuous, clear, beautifully articulated storybook trailer narration. Start in the delighted hushed tone of a naturalist observing a rare creature. Let 'Against a pea' land dryly as a joke. Pick up with conspiratorial energy, and build momentum through the journey before pausing over the empty place at the table. Finish sincerely and warmly. Leave a breath on either side of the title, Crumb Brigade. The same speaker at the same distance throughout. Close clean dry studio recording of one performer. Silence between lines, no music, background noise or effects.",
+      "language": "English"
+    },
+    "transcript": [
+      {
+        "start": 0.4,
+        "end": 46.5,
+        "text": "Here we observe a small heel of sourdough, defending itself with a breadstick. Against a pea. A promising start. Every crumb you catch can teach the little fellow something new. And under this table, even the butter has a plan. Slide them into the jam. Add a pinch of pepper, and stand well back. Let your brigade take the watch while you cook up trouble. Across the Soup Sea, high above the Pastry Cliffs, there's a place at the table that's always empty. Can you get there before the silver comes down? Crumb Brigade. Save a plate for someone."
+      }
+    ]
+  },
+  "march": {
+    "seconds": 80,
+    "seed": 8127,
+    "caption": {
+      "description": "Original instrumental score for a handcrafted miniature swashbuckling game. A mischievous chamber march at 120 BPM in bouncy two, buoyant dancing pizzicato cellos and string quartet ostinato, cheeky staccato bassoon trading a fresh instantly hummable leaping melody with a bright clarinet and glockenspiel, little snare and woodblock clicks. Warm, intimate stereo, real acoustic players, expressive dynamics, audibly tiny comical footsteps. A daring major-key violin countertheme takes over at the midpoint before the plucky winds return to the opening tempo. A coherent four-square pulse and clean final turnaround for looping from end to start. Instrumental throughout. Pure score without dialogue, singing or ambience.",
+      "genres": [
+        "chamber music",
+        "game soundtrack"
+      ],
+      "instruments": [
+        "pizzicato strings",
+        "bassoon",
+        "clarinet",
+        "glockenspiel",
+        "snare"
+      ]
+    }
+  },
+  "duel": {
+    "seconds": 66,
+    "seed": 7849,
+    "caption": {
+      "description": "Entirely original instrumental mini chamber orchestra game score. Swift and dashing miniature swashbuckling boss fight, theatrically stern and ultimately very silly. A strong six-eight lilt with accented pizzicato cellos, a lightly galloping side drum, theatrical staccato violin melody and surprised bassoon counterpoint, occasional miniature brass calls. Tight chamber scoring, rhythmic, playful minor key, bright heroic lift in middle followed by a return to the gallop for a loop. Warm polished studio, strictly instrumental with no other sounds."
+    }
+  },
+  "embers": {
+    "seconds": 64,
+    "seed": 9837,
+    "caption": {
+      "description": "An original intimate and tender instrumental chamber lullaby in lilting three-four. A gentle pizzicato cello walking beneath a delicate music-box melody, warm heartfelt clarinet answering in an entirely original melody, sleepy nylon guitar and brushed strings. It feels like sitting by a bakery hearth at dawn after an adventure with dear friends. Quietly happy and warmly nostalgic. Flows steadily, opens out into a lovely pastoral swell then lands softly back in the home key with a long natural release. No voices or effects, pristine close chamber recording."
+    }
+  },
+  "foley": {
+    "seconds": 16,
+    "seed": 1596,
+    "caption": {
+      "description": "A Foley artist's reel of eight separate, clearly distinct, tightly spaced, isolated, satisfying impacts for a cartoon food sword game. Very crisp and close, dry studio, clean silence in between. No voice or music."
+    },
+    "sections": [
+      {
+        "start": 0,
+        "end": 1.8,
+        "description": "Crunch a flaky sourdough breadstick once, scattering crisp crumbs."
+      },
+      {
+        "start": 2,
+        "end": 3.8,
+        "description": "A single tiny sword swish through air with a bright metal parry ring."
+      },
+      {
+        "start": 4,
+        "end": 5.8,
+        "description": "A green pea bounces on a hollow oak table with two little boinks."
+      },
+      {
+        "start": 6,
+        "end": 7.8,
+        "description": "A tinkling clatter of silver forks on a ceramic dinner plate."
+      },
+      {
+        "start": 8,
+        "end": 9.8,
+        "description": "A wet sticky jam splat."
+      },
+      {
+        "start": 10,
+        "end": 11.8,
+        "description": "A rising sharp buttery slide whistle zip."
+      },
+      {
+        "start": 12,
+        "end": 13.8,
+        "description": "Three little glittering golden coin clinks, pitched up."
+      },
+      {
+        "start": 14,
+        "end": 15.8,
+        "description": "A thunderous resonant metal serving lid slams down with a short rumbling tail."
+      }
+    ]
+  },
+  "kitchen": {
+    "seconds": 18,
+    "seed": 1192,
+    "caption": {
+      "description": "A clear close-miked cartoon video game Foley library of nine distinct short isolated sounds in a dry room, silence separating clips. No voices or music."
+    },
+    "sections": [
+      {
+        "start": 0,
+        "end": 1.8,
+        "description": "Single quick swooshing sword slash, sharp edge."
+      },
+      {
+        "start": 2,
+        "end": 3.8,
+        "description": "A second lower swoosh, like a cloth whipping past."
+      },
+      {
+        "start": 4,
+        "end": 5.8,
+        "description": "A bright shiny magical fairy bell twinkle."
+      },
+      {
+        "start": 6,
+        "end": 7.8,
+        "description": "Big sticky wet gloppy jam splat."
+      },
+      {
+        "start": 8,
+        "end": 9.8,
+        "description": "A short broken electric zap spark then little thunder."
+      },
+      {
+        "start": 10,
+        "end": 11.8,
+        "description": "Two short hard crusty bread crunches."
+      },
+      {
+        "start": 12,
+        "end": 13.8,
+        "description": "A bubbling pot of thick soup popping."
+      },
+      {
+        "start": 14,
+        "end": 15.8,
+        "description": "Heavy antique book page turning."
+      },
+      {
+        "start": 16,
+        "end": 17.8,
+        "description": "A delighted little silver service bell rings and fades."
+      }
+    ]
+  },
+  "specials": {
+    "caption": {
+      "description": "An exquisite stereo sound design reel of eight completely separate cartoon action sounds for a tiny tabletop adventure game. Crisp, clean and dry studio Foley and fantasy magic, very close to the microphone, each punchy sound separated by a pocket of absolute silence. No music or words."
+    },
+    "seed": 5306,
+    "seconds": 17.5,
+    "sections": [
+      {
+        "start": 0,
+        "end": 1.6,
+        "description": "A sudden crackling electrical ZAP as little blue arcs snap between fork prongs. A quick zigzag high to low electronic charge."
+      },
+      {
+        "start": 2,
+        "end": 3.6,
+        "description": "A bold tiny thunderclap with one sizzling lightning strike, then fade to silence."
+      },
+      {
+        "start": 4,
+        "end": 5.7,
+        "description": "A small flurry of silver cutlery clattering down on an oak dining table with sparkling shimmers."
+      },
+      {
+        "start": 6.1,
+        "end": 7.6,
+        "description": "A single crisp papery flutter of one page being turned in an enormous old cookbook."
+      },
+      {
+        "start": 8.3,
+        "end": 9.9,
+        "description": "A comically small, abrupt squeaky sneeze with a little puff of air."
+      },
+      {
+        "start": 10.6,
+        "end": 12.1,
+        "description": "A strong, shimmery metallic ting of two little silver rapiers crossing."
+      },
+      {
+        "start": 12.7,
+        "end": 14.5,
+        "description": "An ascending flurry of bright, glassy fairy twinkles to celebrate a treasure chest opening."
+      },
+      {
+        "start": 15.1,
+        "end": 17.5,
+        "description": "A tiny parade patters across a wooden cutting board, tiny wooden shoes running very fast away. Silence."
+      }
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+// The public ABI contains only i32 words and fixed i32 arrays. tools/schema.mjs reads
+// this layout. The browser owns storage but never computes a combat or shop result.
+// 50 ticks per second, one turn per incoming bite. All units are integers.
+@repr(C)
+pub struct Game {
+    version: i32,
+    tick: i32,
+    played: i32,
+    crumbs: i32,
+    spice: i32,
+    earned: i32,
+    stage: i32,
+    farthest: i32,
+    wave: i32,
+    waves: i32,
+    foe: i32,
+    hp: i32,
+    maximum: i32,
+    heart: i32,
+    shield: i32,
+    recovery: i32,
+    rest: i32,
+    lane: i32,
+    target: i32,
+    next_lane: i32,
+    timer: i32,
+    period: i32,
+    signal: i32,
+    stagger: i32,
+    turn: i32,
+    combo: i32,
+    best: i32,
+    burst: i32,
+    cooldown: i32,
+    dash: i32,
+    shift: i32,
+    last_lane: i32,
+    last_hit: i32,
+    orders: i32,
+    charge: i32,
+    attacks: i32,
+    guards: i32,
+    perfects: i32,
+    interrupts: i32,
+    whiffs: i32,
+    wins: i32,
+    faints: i32,
+    links: i32,
+    team: [i32; 3],
+    slot: i32,
+    beat: i32,
+    allies: i32,
+    butter: i32,
+    jam: i32,
+    sneeze: i32,
+    storm: i32,
+    fire: i32,
+    minions: i32,
+    ward: i32,
+    drill: i32,
+    pepper_cycle: i32,
+    echo: i32,
+    echo_power: i32,
+    levels: [i32; 90],
+    ranks: [i32; 6],
+    crafted: [i32; 8],
+    meal: i32,
+    side: i32,
+    presets: [i32; 18],
+    guide: i32,
+    auto_guard: i32,
+    auto_lane: i32,
+    auto_burst: i32,
+    assist: i32,
+    careful: i32,
+    chapter: i32,
+    waiting: i32,
+    steps: i32,
+    ended: i32,
+    remix: i32,
+    trophies: [i32; 3],
+    delivery: i32,
+    souvenir: i32,
+    offline: i32,
+    offline_spice: i32,
+    seconds: i32,
+    event_id: i32,
+    events: [i32; 128],
+}
+
+priv fn smaller(a: i32, b: i32) -> i32 { if a < b { a } else { b } }
+priv fn larger(a: i32, b: i32) -> i32 { if a > b { a } else { b } }
+priv fn down(n: i32) -> i32 { larger(0, n - 1) }
+priv fn flag(on: bool) -> i32 { if on { 1 } else { 0 } }
+priv fn add(x: i32, n: i32) -> i32 { smaller(900000000, x + n) }
+priv fn has(s: Game, id: u64) -> bool { s.levels[id] != 0 }
+priv fn dish(s: Game, id: i32) -> bool { s.meal == id || s.side == id }
+priv fn boss(s: Game) -> bool { s.foe >= 9 && s.stage < 20 }
+priv fn active(s: Game) -> bool { s.waiting == 0 && s.rest == 0 && s.recovery == 0 && s.stage <= 20 }
+
+priv fn log_event(mut s: Game, tag: i32, a: i32, b: i32, c: i32) {
+    let pos = ((s.event_id % 32) * 4).to_u64()
+    s.events[pos] = tag
+    s.events[pos + 1] = a
+    s.events[pos + 2] = b
+    s.events[pos + 3] = c
+    s.event_id = (s.event_id + 1) % 1000000
+}
+
+priv fn credit(mut s: Game, crumbs: i32) {
+    s.crumbs = add(s.crumbs, crumbs)
+    s.earned = add(s.earned, crumbs)
+}
+
+priv fn spice_up(mut s: Game, n: i32) {
+    s.spice = add(s.spice, n)
+}
+
+priv fn heal(mut s: Game, amount: i32) {
+    s.heart = smaller(max_heart(s), s.heart + amount)
+}
+
+priv fn guard(mut s: Game, amount: i32) {
+    s.shield = smaller(max_shield(s), s.shield + amount)
+}
+
+priv fn rally(mut s: Game, amount: i32) {
+    s.burst = smaller(100, s.burst + amount)
+}
+
+// Blood is the only authority for derived values, including every preview in the UI.
+priv fn max_heart(s: Game) -> i32 { 100 + s.levels[41] * 35 + s.ranks[2] * 7 + 25 * flag(dish(s, 4)) }
+priv fn max_shield(s: Game) -> i32 { 28 + s.levels[40] * 20 + s.levels[43] * 36 + 18 * flag(dish(s, 4)) }
+priv fn perfect_window(s: Game) -> i32 { 8 + s.levels[2] * 3 + s.levels[32] * flag(s.sneeze > 0) * 5 + 7 * s.assist + s.levels[81] * 3 * flag(s.signal > 0) }
+priv fn window(s: Game) -> i32 { 19 + s.levels[2] * 4 + s.levels[11] * flag(s.butter > 0) * 6 + s.assist * 12 + flag(s.stage == 20) * 5 }
+priv fn strike(s: Game) -> i32 {
+    let strength = 12 + s.levels[0] * 6 + s.ranks[0] * 4 + s.farthest * 2
+    let power = 100 + s.levels[5] * 30 + flag(dish(s, 1)) * 45 + 5 * s.souvenir
+    strength * power / 100
+}
+priv fn support(s: Game) -> i32 { (6 + s.ranks[1] * 3 + s.farthest * 2 + 4 * s.levels[70]) * (100 + 25 * s.levels[75] + 5 * s.souvenir) / 100 }
+priv fn beat_time(s: Game) -> i32 { 61 - s.levels[71] * 7 - s.levels[79] * 8 - 8 * flag(dish(s, 6)) - s.ranks[4] / 2 }
+priv fn tax(s: Game) -> i32 { 100 + 25 * s.levels[50] + 15 * s.levels[55] + s.ranks[3] * 5 + flag(dish(s, 5)) * 30 }
+priv fn coins(s: Game, base: i32) -> i32 { larger(1, base * tax(s) / 100) }
+priv fn prize(s: Game) -> i32 {
+    let n = s.stage
+    let gain = 4 + 2 * n + n * n / 2
+    let size = if boss(s) { 9 + 6 * s.levels[58] } else { 1 }
+    coins(s, gain * size * (1 + s.remix))
+}
+priv fn idle_rate(s: Game) -> i32 {
+    if s.attacks == 0 && s.wins == 0 { return 0 }
+    let base = 9 + 4 * s.farthest + s.farthest * s.farthest / 3
+    coins(s, base * (100 + s.levels[54] * 55 + s.levels[59] * 65) / 100)
+}
+
+priv fn reverse_order(s: Game) -> bool { dish(s, 6) != (s.remix == 2) }
+
+// Leading the march means leading a rally. Reversing the formation also
+// reverses which companion adds their trick, including in Upside Down Cake.
+priv fn point_guard(s: Game) -> i32 {
+    if s.farthest < 5 { return 0 }
+    for n in 0..3 {
+        let i = if reverse_order(s) { 2 - n } else { n }
+        let who = s.team[i]
+        if who <= s.allies { return who }
+    }
+    0
+}
+
+@export("game_stat")
+pub fn game_stat(s: Game, id: i32) -> i32 { sim_stat(s, id) }
+
+priv fn sim_stat(s: Game, id: i32) -> i32 {
+    match id {
+        0 => strike(s)
+        1 => support(s)
+        2 => max_heart(s)
+        3 => max_shield(s)
+        4 => window(s)
+        5 => perfect_window(s)
+        6 => tax(s)
+        7 => beat_time(s)
+        8 => prize(s)
+        9 => idle_rate(s)
+        10 => 60 * (60 + s.levels[56] * 60)
+        11 => 5 + 2 * s.levels[46] + s.ranks[5] / 4
+        12 => flag(s.stage < 20 && s.levels[60] == 1 && s.auto_guard == 1)
+        13 => flag(s.stage < 20 && s.levels[61] == 1 && s.auto_lane == 1)
+        14 => flag(s.stage < 20 && s.levels[65] == 1 && s.auto_burst == 1)
+        15 => flag(active(s) && s.timer <= window(s) && s.target == s.lane)
+        16 => 1 + flag(s.farthest >= 10)
+        17 => flag(boss(s))
+        18 => 22 + 8 * s.levels[80] + 10 * s.levels[89]
+        19 => 12 + 2 * s.remix
+        20 => point_guard(s)
+        21 => flag(reverse_order(s))
+        _ => 0
+    }
+}
+
+@export("game_size")
+pub fn game_size() -> i32 { std.mem.size_of<Game>().to_i32() }
+
+priv fn recruit(mut s: Game, amount: i32) {
+    let total = smaller(s.minions + amount, sim_stat(s, 11))
+    if total > s.minions { log_event(mut s, 16, amount, s.lane, 0) }
+    s.minions = total
+}

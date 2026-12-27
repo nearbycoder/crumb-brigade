@@ -1,0 +1,287 @@
+// Attacks resolve on one target at a time. All damage, including counters,
+// damage over time and multi-part hits, comes through hit(). The rest timer
+// ensures an overkill can never pay twice or spill into the next enemy.
+priv fn wound_reward(s: Game) -> i32 { coins(s, 4 + 2 * s.stage + s.stage * s.stage / 2) }
+
+priv fn hit(mut s: Game, raw: i32, kind: i32) {
+    if !active(s) || s.hp <= 0 || s.stage >= 20 { return }
+    let strength = 100 + 40 * flag(s.stagger > 0) + 5 * smaller(s.combo, 15) * flag(dish(s, 8))
+    let damage = larger(1, raw * strength / 100)
+    s.hp = larger(0, s.hp - damage)
+    log_event(mut s, 2, damage, kind, s.target)
+    if s.hp > 0 { return }
+    let payout = prize(s)
+    let spices = flag(s.wins % 3 == 2) + 2 * flag(s.wins % 4 == 3 && has(s, 52)) +
+        flag(has(s, 26) && s.jam > 0) + flag(boss(s)) * (6 + 8 * flag(dish(s, 5)))
+    credit(mut s, payout)
+    spice_up(mut s, spices)
+    s.wins = add(s.wins, 1)
+    s.rest = if boss(s) { 74 } else { 23 }
+    s.signal = 0
+    heal(mut s, 5)
+    rally(mut s, 4)
+    log_event(mut s, 3, payout, spices, s.foe)
+}
+
+priv fn set_echo(mut s: Game, power: i32) {
+    s.echo_power = smaller(20000, s.echo_power + power)
+    s.echo = 20
+}
+
+priv fn interrupt(mut s: Game, perfect: bool) {
+    if s.signal == 0 { return }
+    s.interrupts = add(s.interrupts, 1)
+    s.stagger = if has(s, 87) { 250 } else { 100 }
+    s.signal = 0
+    if has(s, 83) {
+        heal(mut s, 12)
+        guard(mut s, 12)
+    }
+    if has(s, 85) { rally(mut s, 25) }
+    if has(s, 57) && perfect {
+        let bonus = wound_reward(s)
+        credit(mut s, bonus)
+    }
+    log_event(mut s, 7, s.target, s.stagger, 0)
+}
+
+priv fn call_rally(mut s: Game) -> i32 {
+    if s.burst < 100 || !active(s) || s.stage >= 20 || s.farthest < 1 { return 0 }
+    s.burst = 0
+    s.charge = add(s.charge, 1)
+    if has(s, 49) { recruit(mut s, 1) }
+    if has(s, 84) { s.fire = 200 }
+    if dish(s, 3) { s.sneeze = 200 }
+    if has(s, 89) {
+        spice_up(mut s, 1)
+        s.shield = max_shield(s)
+    }
+    let power = strike(s)
+    let companions = support(s)
+    let plated = flag(s.meal > 0) + flag(s.side > 0)
+    let damage = sim_stat(s, 18) * power / 10 + companions * 2 * (s.levels[80] + plated * s.levels[88])
+    if has(s, 86) && s.charge % 2 == 0 { set_echo(mut s, 2 * power) }
+    let leader = point_guard(s)
+    // Pat gets the whole procession moving, Bramble catches the rearguard
+    // and Pepper stores three fork discharges, even across waves.
+    if leader == 1 {
+        s.butter = 200
+        s.beat = smaller(s.beat, 5)
+        damage += companions * 3
+    } else if leader == 2 {
+        s.jam = 200
+        heal(mut s, 24)
+        guard(mut s, 24)
+    } else if leader == 3 {
+        s.storm = 3
+    }
+    log_event(mut s, 6, damage, s.target, leader)
+    if s.signal > 0 {
+        interrupt(mut s, false)
+        s.rest = 0
+        begin_turn(mut s)
+    }
+    hit(mut s, damage, 6)
+    1
+}
+
+priv fn move_to(mut s: Game, lane: i32, manual: bool) -> i32 {
+    if lane < 0 || lane > 2 || lane == s.lane || s.waiting != 0 { return 0 }
+    s.last_lane = s.lane
+    s.lane = lane
+    if manual {
+        s.dash = 30
+        if has(s, 16) && s.team[lane.to_u64()] == 1 && s.shift == 0 {
+            s.butter = larger(100, s.butter)
+            s.shift = 1
+        }
+    }
+    log_event(mut s, 5, lane, flag(manual), 0)
+    1
+}
+
+priv fn link(mut s: Game, kind: i32, extra: i32) {
+    s.links = add(s.links, 1)
+    log_event(mut s, 12, kind, extra, s.target)
+    hit(mut s, extra, kind)
+}
+
+priv fn cast_crew(mut s: Game) {
+    if s.allies == 0 || s.stage >= 20 || !active(s) { return }
+    let reverse = reverse_order(s)
+    let i = s.slot
+    let passed = false
+    for _ in 0..3 {
+        i = if reverse { 2 - s.slot } else { s.slot }
+        s.slot = (s.slot + 1) % 3
+        if s.slot == 0 { passed = true }
+        if s.team[i.to_u64()] <= s.allies { break }
+    }
+    let member = s.team[i.to_u64()]
+    let aligned = i == s.target
+    let together = i == s.lane
+    let base = support(s)
+    let damage = base * (100 + 50 * flag(aligned) + 50 * flag(i == 0 && has(s, 72))) / 100
+    if aligned && together && has(s, 76) { damage *= 2 }
+    if i == 1 && has(s, 73) { rally(mut s, 10) }
+    if i == 2 && has(s, 74) { guard(mut s, 6) }
+    if passed {
+        s.drill = (s.drill + 1) % 900000
+        if has(s, 77) && s.allies == 3 { spice_up(mut s, 1) }
+        if has(s, 78) && s.shield > 0 { heal(mut s, 12) }
+    }
+    rally(mut s, 3)
+    log_event(mut s, 4, member, i, flag(aligned))
+    if member == 1 {
+        s.butter = 100 + 100 * s.levels[10]
+        if has(s, 12) && aligned {
+            let extra = 3 * (1 + s.stage)
+            credit(mut s, extra)
+            log_event(mut s, 13, extra, i, 0)
+        }
+        if has(s, 13) && s.jam > 0 { damage = damage * 175 / 100 }
+        if has(s, 14) && together { guard(mut s, 5) }
+        if has(s, 18) && i == 2 { heal(mut s, 5) }
+        if has(s, 19) { damage *= 2 }
+    } else if member == 2 {
+        s.jam = 100 + 100 * s.levels[20]
+        if has(s, 22) { heal(mut s, 4) }
+        if has(s, 28) && aligned { guard(mut s, 12) }
+        if s.butter > 0 && (has(s, 21) || dish(s, 2)) {
+            let strength = 3 + flag(has(s, 21) && dish(s, 2)) * 2
+            if has(s, 23) { rally(mut s, 14) }
+            if has(s, 27) { set_echo(mut s, 2 * base) }
+            link(mut s, 7, strength * base)
+        }
+    } else {
+        s.sneeze = 100 + 100 * s.levels[30]
+        if has(s, 34) && together { damage *= 2 }
+        if has(s, 36) && s.fire > 0 { damage *= 3 }
+        if has(s, 38) && s.jam > 0 { link(mut s, 8, base * 2) }
+        s.pepper_cycle = (s.pepper_cycle + 1) % 3
+        if has(s, 39) && s.pepper_cycle == 0 { link(mut s, 9, base * 4) }
+    }
+    hit(mut s, damage, member + 1)
+}
+
+priv fn parry(mut s: Game, manual: bool) -> i32 {
+    if !active(s) || s.cooldown > 0 { return 0 }
+    let dist = larger(s.lane - s.target, s.target - s.lane)
+    let wide = manual && dist == 1 && has(s, 4) && s.stage < 20
+    if (dist != 0 && !wide) || s.timer > window(s) {
+        if manual {
+            s.cooldown = smaller(larger(1, s.timer - window(s)), 14)
+            if dist != 0 { s.cooldown = 5 }
+            s.whiffs = add(s.whiffs, 1)
+            log_event(mut s, 14, flag(dist != 0), s.target, s.timer)
+        }
+        return 0
+    }
+    if s.stage == 20 {
+        s.steps += 1
+        log_event(mut s, 20, s.steps, s.target, s.timer)
+        if s.steps >= sim_stat(s, 19) { arrive(mut s) } else { begin_turn(mut s) }
+        return 1
+    }
+    if manual { s.attacks = add(s.attacks, 1) } else { s.guards = add(s.guards, 1) }
+    let perfect = (manual && !wide && s.timer <= perfect_window(s)) ||
+        (!manual && has(s, 64) && s.guards % 5 == 0)
+    let warning = s.signal != 0
+    let power = strike(s)
+    let ally = support(s)
+    let slash = power
+    if perfect {
+        s.perfects = add(s.perfects, 1)
+        slash = power * (150 + 50 * s.levels[1]) / 100
+        if has(s, 43) { guard(mut s, 8) }
+        if warning && has(s, 7) { slash += power * 2 }
+    } else if !manual { slash = power * (60 + 25 * s.levels[62]) / 100 }
+    if !manual && has(s, 69) {
+        slash = slash * 140 / 100
+        heal(mut s, 3)
+    }
+    if wide { slash = slash * 60 / 100 }
+    if manual && s.dash > 0 {
+        if has(s, 6) { slash = slash * 150 / 100 }
+        if has(s, 8) { set_echo(mut s, power) }
+    }
+    if !manual && has(s, 68) && s.guards % 3 == 0 { set_echo(mut s, power) }
+    if has(s, 15) && s.butter > 0 { s.fire = larger(s.fire, 150) }
+    let bonus = coins(s, 1 + flag(perfect) + s.stage / 2 + s.levels[51] * (s.stage + 1) * flag(manual))
+    if has(s, 53) && (s.attacks + s.guards) % 13 == 0 { bonus += wound_reward(s) }
+    credit(mut s, bonus)
+    s.combo = smaller(s.combo + 1, 9999)
+    s.best = larger(s.best, s.combo)
+    let fullness = if manual { 11 + 7 * flag(perfect) } else { 6 + 7 * s.levels[66] }
+    rally(mut s, fullness)
+    s.last_hit = s.tick
+    log_event(mut s, 1, flag(manual) + flag(perfect) * 2, bonus, s.target)
+    if warning { interrupt(mut s, perfect) }
+    if has(s, 3) && manual && s.attacks % 3 == 0 { link(mut s, 10, power) }
+    if perfect && s.jam > 0 && has(s, 25) {
+        s.jam = 0
+        link(mut s, 7, 2 * ally)
+    }
+    let charged = s.storm > 0
+    if charged || (s.sneeze > 0 && (has(s, 31) || dish(s, 3))) {
+        s.storm = down(s.storm)
+        s.sneeze = if has(s, 35) { 75 } else { 0 }
+        let bolts = (3 + flag(dish(s, 3)) + flag(charged && has(s, 31))) * (1 + flag(has(s, 37) && boss(s)))
+        if has(s, 33) { rally(mut s, 20) }
+        link(mut s, 8, bolts * ally)
+    }
+    if manual && has(s, 9) && s.hp * 100 < s.maximum * 15 { slash = larger(slash, s.hp) }
+    hit(mut s, slash, flag(perfect))
+    if s.rest == 0 { begin_turn(mut s) }
+    1
+}
+
+priv fn take_bite(mut s: Game) {
+    if s.stage == 20 {
+        log_event(mut s, 21, s.steps, s.target, 0)
+        begin_turn(mut s)
+        return
+    }
+    let danger = s.signal
+    let harm = 6 + s.stage / 2 + s.remix * 3 + flag(boss(s)) * 6
+    if danger == 1 { harm *= 3 }
+    if danger == 2 { s.burst = larger(0, s.burst - 35) }
+    if danger == 3 { s.hp = smaller(s.maximum, s.hp + s.maximum / 35) }
+    if danger == 4 {
+        s.shield = 0
+        s.minions = larger(0, s.minions - 2)
+    }
+    if danger > 1 { harm *= 2 }
+    if s.jam > 0 && has(s, 24) { harm /= 2 }
+    let blocked = smaller(s.shield, harm)
+    s.shield -= blocked
+    if blocked > 0 && (has(s, 42) || dish(s, 7)) { recruit(mut s, 1) }
+    let loss = if s.stage == 0 { 0 } else { harm - blocked }
+    s.heart = larger(0, s.heart - loss)
+    s.combo = 0
+    log_event(mut s, 15, loss, blocked, danger)
+    if s.heart == 0 {
+        if has(s, 47) && s.ward == 0 {
+            s.ward = 1
+            s.heart = max_heart(s) / 2
+        } else {
+            s.faints = add(s.faints, 1)
+            s.recovery = 135
+            s.heart = max_heart(s)
+            s.shield = max_shield(s)
+            s.burst = 100
+            log_event(mut s, 17, s.faints, 0, 0)
+        }
+    }
+    begin_turn(mut s)
+}
+
+@export("game_action")
+pub fn game_action(mut s: Game, action: i32, value: i32) -> i32 {
+    match action {
+        0 => parry(mut s, true)
+        1 => move_to(mut s, value, true)
+        2 => call_rally(mut s)
+        _ => 0
+    }
+}

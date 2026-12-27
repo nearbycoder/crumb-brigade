@@ -1,0 +1,186 @@
+// Four chapters of five courses. Course 21 changes the rules entirely.
+// Remixes visit the four bosses in sequence with a modifier and an
+// independent completion record. Keep the whole kitchen and all recipes.
+priv fn foe_for(s: Game) -> i32 {
+    if s.stage >= 20 { return 0 }
+    if s.stage % 5 == 4 && s.wave == s.waves - 1 { return 9 + s.chapter }
+    if s.stage == 0 { return 0 }
+    if s.stage < 5 { return (s.stage + s.wave) % 3 }
+    if s.stage < 10 { return 3 + (s.stage + 2 * s.wave + 1) % 3 }
+    if s.stage < 15 { return 5 + (s.stage + s.wave + 2) % 3 }
+    if s.wave % 2 == 0 { return 8 }
+    (s.stage + 3 * s.wave + s.wave / 2) % 8
+}
+
+priv fn course_size(stage: i32, remix: i32) -> i32 {
+    if stage >= 20 { return 0 }
+    if remix > 0 { return 4 + remix }
+    if stage % 5 == 4 { return 4 + stage / 5 }
+    if stage == 0 { return 8 }
+    7 + stage / 2
+}
+
+priv fn health(s: Game) -> i32 {
+    if s.stage >= 20 { return 1 }
+    let n = s.stage
+    let normal = 12 + n * 8 + (n * n * (6 + n)) / 2
+    let scale = if boss(s) { 8 + s.chapter * 2 } else { 1 }
+    if s.remix > 0 {
+        return (2900 + s.chapter * 850) * (2 + s.remix * 2) * scale / 2
+    }
+    normal * scale
+}
+
+priv fn lane_for(s: Game, turn: i32) -> i32 {
+    if s.stage == 0 && s.wave < 3 { return 1 }
+    let n = (turn + 3 * s.wave + 7 * s.stage + 4 * s.remix) % 18
+    let order: [i32; 18] = [0, 1, 2, 0, 2, 1, 0, 2, 1, 2, 0, 0, 2, 1, 2, 1, 0, 1]
+    order[n.to_u64()]
+}
+
+priv fn begin_turn(mut s: Game) {
+    s.turn = (s.turn + 1) % 900000
+    s.target = lane_for(s, s.turn)
+    s.next_lane = lane_for(s, s.turn + 1)
+    s.shift = 0
+    s.signal = 0
+    s.cooldown = 0
+    if s.stage == 20 {
+        s.period = 99 - s.remix * 8
+        s.target = lane_for(s, s.steps + 1)
+        s.next_lane = lane_for(s, s.steps + 2)
+        s.timer = s.period
+        return
+    }
+    let pattern = if boss(s) && s.hp * 2 < s.maximum { 2 } else { 3 }
+    if boss(s) && s.orders % pattern == 0 { s.signal = 1 + s.chapter }
+    if !boss(s) && s.stage >= 5 && (s.orders + s.wave) % 4 == 2 {
+        s.signal = 1 + s.chapter
+    }
+    // Red Pepper makes every other attack a warning. Rush Hour shortens turns.
+    if s.remix == 1 && s.orders % 2 == 0 { s.signal = 1 + s.chapter }
+    let tempo = 90 - 6 * s.chapter - 9 * flag(s.remix == 3) + 8 * flag(s.stage == 0)
+    s.period = tempo + flag(s.signal > 0) * 22 - 6 * flag(s.foe == 8)
+    s.timer = s.period
+    s.orders = (s.orders + 1) % 9000
+    if s.signal > 0 { log_event(mut s, 8, s.signal, s.target, 0) }
+}
+
+priv fn spawn(mut s: Game) {
+    s.foe = foe_for(s)
+    s.maximum = health(s)
+    s.hp = s.maximum
+    s.rest = 0
+    s.orders = 0
+    s.butter = 0
+    s.jam = if has(s, 29) { 180 } else { 0 }
+    s.sneeze = 0
+    s.stagger = 0
+    s.fire = 0
+    s.echo = 0
+    s.echo_power = 0
+    if dish(s, 7) && s.stage < 20 { recruit(mut s, 2) }
+    begin_turn(mut s)
+    log_event(mut s, 9, s.foe, s.wave, s.stage)
+}
+
+priv fn start_course(mut s: Game, stage: i32) {
+    s.stage = stage
+    s.chapter = stage / 5
+    s.wave = 0
+    s.waves = course_size(stage, s.remix)
+    s.lane = 1
+    s.last_lane = 1
+    s.dash = 0
+    s.ward = 0
+    s.steps = 0
+    s.recovery = 0
+    s.heart = max_heart(s)
+    s.shield = smaller(max_shield(s), s.shield + s.levels[40] * 18)
+    s.allies = flag(s.farthest >= 1) + flag(s.farthest >= 3) + flag(s.farthest >= 6)
+    s.slot = 0
+    s.beat = 40
+    if has(s, 48) { recruit(mut s, 2) }
+    if has(s, 82) { s.burst = larger(50, s.burst) }
+    spawn(mut s)
+}
+
+priv fn interlude(stage: i32) -> bool {
+    stage == 1 || stage == 3 || stage == 5 || stage == 6 || stage == 8 ||
+    stage == 10 || stage == 12 || stage == 14 || stage == 15 ||
+    stage == 17 || stage == 19 || stage == 20
+}
+
+priv fn next_wave(mut s: Game) {
+    if s.wave + 1 < s.waves {
+        s.wave += 1
+        spawn(mut s)
+        return
+    }
+    let next = if s.remix == 0 || s.stage == 19 { s.stage + 1 } else { s.stage + 5 }
+    s.farthest = larger(s.farthest, next)
+    start_course(mut s, next)
+    if s.remix == 0 && interlude(next) { s.waiting = next }
+    log_event(mut s, 10, next, s.allies, 0)
+}
+
+priv fn arrive(mut s: Game) {
+    s.delivery = add(s.delivery, 1)
+    if s.remix > 0 {
+        let i = (s.remix - 1).to_u64()
+        s.trophies[i] = add(s.trophies[i], 1)
+        let bonus = s.remix * 12000
+        credit(mut s, bonus)
+        spice_up(mut s, 50)
+        s.waiting = 23
+    } else {
+        s.ended = 1
+        s.waiting = 21
+        credit(mut s, 4000)
+        spice_up(mut s, 20)
+    }
+    s.souvenir = flag(s.trophies[0] > 0) + flag(s.trophies[1] > 0) + flag(s.trophies[2] > 0)
+    s.stage = 21
+    log_event(mut s, 22, s.remix, 0, 0)
+}
+
+@export("game_continue")
+pub fn game_continue(mut s: Game) -> i32 {
+    if s.waiting == 0 || s.waiting == 22 { return 0 }
+    s.waiting = if s.waiting >= 21 { 22 } else { 0 }
+    1
+}
+
+@export("game_remix")
+pub fn game_remix(mut s: Game, choice: i32) -> i32 {
+    if s.ended == 0 || choice < 0 || choice > 4 { return 0 }
+    if choice == 4 {
+        s.waiting = 22
+        s.stage = 21
+        s.remix = 0
+        s.chapter = 4
+        s.rest = 0
+        s.recovery = 0
+        s.steps = 0
+        return 1
+    }
+    s.remix = choice
+    s.waiting = 0
+    s.combo = 0
+    s.storm = 0
+    s.minions = 0
+    s.shield = 0
+    let start = if choice == 0 { 0 } else { 4 }
+    start_course(mut s, start)
+    1
+}
+
+@export("game_init")
+pub fn game_init(mut s: Game) {
+    // Caller supplies a newly zeroed block of game_size() bytes.
+    s.version = 1
+    s.team[0] = 1
+    s.team[1] = 2
+    s.team[2] = 3
+    start_course(mut s, 0)
+}

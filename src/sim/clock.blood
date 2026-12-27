@@ -1,0 +1,79 @@
+priv fn step(mut s: Game, held: bool) {
+    if s.waiting != 0 || s.stage > 20 { return }
+    s.played = (s.played + 1) % 900000000
+    if s.careful == 1 && s.played % 2 == 1 { return }
+    s.tick = (s.tick + 1) % 9000000
+    s.dash = down(s.dash)
+    s.cooldown = down(s.cooldown)
+    if s.rest > 0 {
+        s.rest -= 1
+        if s.rest == 0 { next_wave(mut s) }
+        return
+    }
+    if s.recovery > 0 {
+        s.recovery -= 1
+        return
+    }
+    s.butter = down(s.butter)
+    s.jam = down(s.jam)
+    s.sneeze = down(s.sneeze)
+    s.stagger = down(s.stagger)
+    if s.stage != 20 {
+        if s.tick % 250 == 0 {
+            if has(s, 45) { guard(mut s, 8) }
+            if dish(s, 4) { heal(mut s, 5) }
+        }
+        if s.echo > 0 {
+            s.echo -= 1
+            if s.echo == 0 {
+                let power = s.echo_power
+                s.echo_power = 0
+                hit(mut s, power, 11)
+            }
+        }
+        if s.fire > 0 {
+            s.fire -= 1
+            if s.fire % 50 == 0 {
+                let fire_power = support(s) * (1 + s.levels[17]) / 2
+                hit(mut s, fire_power, 12)
+            }
+        }
+        if s.minions > 0 && s.tick % (100 - 50 * s.levels[49]) == 0 {
+            let group_power = larger(1, support(s) * (1 + s.levels[44]) / 4) * s.minions
+            hit(mut s, group_power, 13)
+        }
+        if s.rest > 0 { return }
+        s.beat = down(s.beat)
+        if s.beat == 0 {
+            cast_crew(mut s)
+            s.beat = beat_time(s)
+        }
+        if s.rest > 0 { return }
+        if s.burst == 100 && sim_stat(s, 14) == 1 && (!boss(s) || !has(s, 67) || s.signal > 0) {
+            let _ = call_rally(mut s)
+            if s.rest > 0 { return }
+        }
+    }
+    if (s.guide == 1 || sim_stat(s, 13) == 1) && s.timer <= 25 && s.lane != s.target {
+        let lane = s.target
+        let _ = move_to(mut s, lane, false)
+    }
+    if held && s.lane == s.target && s.timer <= window(s) {
+        let _ = parry(mut s, true)
+        return
+    }
+    if s.timer <= 2 && sim_stat(s, 12) == 1 && s.lane == s.target && (s.signal == 0 || has(s, 63)) {
+        let _ = parry(mut s, false)
+        return
+    }
+    // The first pea waits on the sweet spot. Nobody misses the first payoff.
+    if s.attacks == 0 && s.wins == 0 && s.timer <= 6 { return }
+    s.timer = down(s.timer)
+    if s.timer == 0 { take_bite(mut s) }
+}
+
+@export("game_step")
+pub fn game_step(mut s: Game, ticks: i32, held: i32) {
+    if ticks < 1 || ticks > 3000 { return }
+    for _ in 0..ticks.to_u64() { step(mut s, held == 1) }
+}

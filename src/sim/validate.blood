@@ -1,0 +1,65 @@
+// The JS boundary has already required exact length and bounded every word
+// to 0..900000000. Recheck semantic bounds before using any imported index.
+priv fn lineup(a: i32, b: i32, c: i32) -> bool {
+    a >= 1 && a <= 3 && b >= 1 && b <= 3 && c >= 1 && c <= 3 && a != b && b != c && a != c
+}
+priv fn dishes_ok(s: Game, a: i32, b: i32) -> bool {
+    owned(s, a) && owned(s, b) && (b == 0 || (a != b && s.farthest >= 10))
+}
+
+@export("game_validate")
+pub fn game_validate(s: Game) -> i32 {
+    if s.version != 1 || s.tick >= 9000000 || s.played >= 900000000 { return 0 }
+    if s.stage > 21 || s.farthest > 20 || s.remix > 3 || s.ended > 1 || s.waiting > 23 { return 0 }
+    if s.stage < 21 && s.farthest < s.stage { return 0 }
+    if s.ended == 0 && (s.remix != 0 || s.farthest != s.stage || s.delivery != 0) { return 0 }
+    if s.ended != 0 && (s.farthest != 20 || s.delivery < 1) { return 0 }
+    if s.remix > 0 && s.stage < 20 && s.stage % 5 != 4 { return 0 }
+    if s.stage == 21 && (s.waiting < 21 || s.ended == 0) { return 0 }
+    if (s.waiting == 23 && s.remix == 0) || (s.waiting == 21 && s.remix > 0) { return 0 }
+    if s.ended == 0 && s.souvenir != 0 { return 0 }
+    if s.stage < 21 && s.waiting > 0 && (s.waiting != s.stage || !interlude(s.stage)) { return 0 }
+    if s.lane > 2 || s.last_lane > 2 || s.target > 2 || s.next_lane > 2 || s.slot > 2 || s.pepper_cycle > 2 { return 0 }
+    if s.chapter != s.stage / 5 || s.foe > 12 || s.waves > 20 || s.wave > 20 { return 0 }
+    if s.stage < 21 {
+        if s.stage != 20 && s.steps != 0 { return 0 }
+        if s.stage == 20 && (s.rest != 0 || s.recovery != 0 || s.signal != 0 || s.wave != 0) { return 0 }
+        if course_size(s.stage, s.remix) != s.waves || (s.stage < 20 && s.wave >= s.waves) { return 0 }
+        if foe_for(s) != s.foe || health(s) != s.maximum || s.hp > s.maximum { return 0 }
+        if (s.hp == 0) != (s.rest > 0) || s.steps >= sim_stat(s, 19) { return 0 }
+    }
+    if s.maximum < 1 || s.maximum > 1000000 || s.hp > s.maximum || s.steps > 18 || s.timer < 1 || s.timer > s.period || s.period > 120 { return 0 }
+    if s.guide > 1 || s.auto_guard > 1 || s.auto_lane > 1 || s.auto_burst > 1 || s.assist > 1 || s.careful > 1 { return 0 }
+    if s.signal > 4 || s.stagger > 250 || s.burst > 100 || s.cooldown > 14 || s.dash > 30 || s.shift > 1 { return 0 }
+    if s.turn >= 900000 || s.orders >= 9000 || s.best > 9999 || s.combo > s.best || s.beat > 61 || s.recovery > 135 || s.rest > 74 { return 0 }
+    if s.butter > 200 || s.jam > 200 || s.sneeze > 200 || s.fire > 200 || s.ward > 1 || s.echo > 20 || s.echo_power > 20000 { return 0 }
+    if s.drill >= 900000 || s.storm > 3 || s.souvenir != flag(s.trophies[0] > 0) + flag(s.trophies[1] > 0) + flag(s.trophies[2] > 0) { return 0 }
+    if !lineup(s.team[0], s.team[1], s.team[2]) { return 0 }
+    if s.allies != flag(s.farthest >= 1) + flag(s.farthest >= 3) + flag(s.farthest >= 6) { return 0 }
+    for i in 0..90 {
+        let id = i.to_i32()
+        if s.levels[i] > 1 || (has(s, i) && (s.farthest < sim_need(id) || !unlocked(s, id))) { return 0 }
+    }
+    for i in 0..6 { if s.ranks[i] > 40 || (s.ranks[i] > 0 && s.farthest < 1) { return 0 } }
+    for i in 0..8 {
+        if s.crafted[i] > 1 || (s.crafted[i] == 1 && s.farthest < recipe_need(1 + i.to_i32())) { return 0 }
+    }
+    if !dishes_ok(s, s.meal, s.side) { return 0 }
+    for j in 0..3 {
+        let k = j * 6
+        if s.presets[k] == 0 {
+            for i in 1..6 { if s.presets[k + i] != 0 { return 0 } }
+        } else {
+            if !lineup(s.presets[k], s.presets[k + 1], s.presets[k + 2]) { return 0 }
+            if !dishes_ok(s, s.presets[k + 3], s.presets[k + 4]) || s.presets[k + 5] > 7 { return 0 }
+        }
+    }
+    if s.heart < 1 || s.heart > max_heart(s) || s.shield > max_shield(s) || s.minions > sim_stat(s, 11) { return 0 }
+    if s.crumbs > s.earned || s.seconds > 7200 || s.offline > 1000000 || s.offline_spice > 24 { return 0 }
+    if s.earned < 900000000 {
+        let assets = s.crumbs
+        for i in 0..10 { assets += sim_refund(s, i.to_i32()) }
+        if assets != s.earned { return 0 }
+    }
+    1
+}
