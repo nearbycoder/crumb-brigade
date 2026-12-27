@@ -1,4 +1,4 @@
-// Four independent browser journeys. We drive real buttons and inspect the
+// Five independent browser journeys. We drive real buttons and inspect the
 // simulation read-only. Advancing the animation clock shortens the test, without
 // shortening a Blood turn or skipping any combat, prices, unlocks or story.
 import assert from 'node:assert/strict'
@@ -92,7 +92,7 @@ export async function journey(qa,method){
       const s=await page.evaluate(({lastShop,first,ids,crew})=>{
         const g=window.sim,s=g.state
         let frames=0
-        while(!document.querySelector('#panel').open&&frames++<260){
+        while(document.querySelector('#loading').hidden&&!document.querySelector('#panel').open&&frames++<260){
           if(s.rest===0&&!s.recovery){
             if(s.burst===100&&s.farthest>0&&s.stage<20&&(!g.stat(17)||s.signal)&&(!g.stat(14)||!s.charge))break
             if(s.timer<=g.stat(5)+1&&(!g.stat(12)||!g.stat(13)||s.stage===20))break
@@ -103,6 +103,7 @@ export async function journey(qa,method){
           window.frame(99)
         }
         return {
+          loading:!document.querySelector('#loading').hidden,
           panel:document.querySelector('#panel').open?document.querySelector('#panel').className:'',
           stage:s.stage,waiting:s.waiting,played:s.played,crumbs:s.crumbs,spice:s.spice,farthest:s.farthest,
           wins:s.wins,allies:s.allies,timer:s.timer,lane:s.lane,target:s.target,burst:s.burst,signal:s.signal,
@@ -110,6 +111,12 @@ export async function journey(qa,method){
           available:ids.filter(i=>g.offer(i)===0),hp:s.hp,threshold:g.stat(5)+1,cost:g.cost(0),price:g.cost(60)
         }
       },{lastShop,first:!bought,ids:shop,crew:party})
+      if(s.loading){
+        // The synthetic clock may advance a chapter faster than the network.
+        // Read the new story or combat state only after the scene is ready.
+        await page.locator('#loading').waitFor({state:'hidden',timeout:30000})
+        continue
+      }
       if(s.stage!==course){
         visits.push(s.stage)
         course=s.stage

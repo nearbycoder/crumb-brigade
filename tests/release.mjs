@@ -9,7 +9,8 @@ assert.ok(root.endsWith('/'),'QA_BASE must include the trailing slash')
 const media={
   '.wasm':'application/wasm','.js':/(?:text|application)\/javascript/,'.json':'application/json',
   '.html':'text/html','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml',
-  '.woff2':/(?:font\/woff2|application\/font-woff2)/,'.mp3':'audio/mpeg','.vtt':'text/vtt',
+  // Pages serves MP3 as audio/mp3. The development server uses audio/mpeg.
+  '.woff2':/(?:font\/woff2|application\/font-woff2)/,'.mp3':/^audio\/(?:mp3|mpeg)$/,'.vtt':'text/vtt',
   '.mp4':'video/mp4','.jpg':'image/jpeg','.txt':'text/plain'
 }
 try{
