@@ -7,7 +7,7 @@ const local=process.env.QA_BASE?null:await serve()
 const root=process.env.QA_BASE||'http://127.0.0.1:'+local.address().port+'/crumb-brigade/'
 assert.ok(root.endsWith('/'),'QA_BASE must include the trailing slash')
 const media={
-  '.wasm':'application/wasm','.js':/(?:text|application)\/javascript/,'.json':'application/json',
+  '.wasm':'application/wasm','.js':/(?:text|application)\/javascript/,'.json':'application/json','.webmanifest':'application/manifest+json',
   '.html':'text/html','.css':'text/css','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml',
   // Pages serves MP3 as audio/mp3. The development server uses audio/mpeg.
   '.woff2':/(?:font\/woff2|application\/font-woff2)/,'.mp3':/^audio\/(?:mp3|mpeg)$/,'.vtt':'text/vtt',
