@@ -4,7 +4,7 @@ import { createReadStream, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { resolve, extname, sep } from 'node:path'
 const base=fileURLToPath(new URL('../docs/',import.meta.url))
-const mime={'.wasm':'application/wasm','.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg','.vtt':'text/vtt','.mp4':'video/mp4','.txt':'text/plain','.jpg':'image/jpeg'}
+const mime={'.wasm':'application/wasm','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.css':'text/css','.html':'text/html','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2','.mp3':'audio/mpeg','.vtt':'text/vtt','.mp4':'video/mp4','.txt':'text/plain','.jpg':'image/jpeg'}
 export function serve(port=0){
   const server=createServer((req,res)=>{
     try{
