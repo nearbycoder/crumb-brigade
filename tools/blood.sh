@@ -2,13 +2,13 @@
 set -eu
 cd "$(dirname "$0")/.."
 if [ -z "${BLOOD:-}" ]; then
-    if [ -x "$HOME/.blood/toolchains/v0.0.24/blood" ]; then
-        BLOOD="$HOME/.blood/toolchains/v0.0.24/blood"
+    if [ -x "$HOME/.blood/toolchains/v0.0.28/blood" ]; then
+        BLOOD="$HOME/.blood/toolchains/v0.0.28/blood"
     else
         BLOOD=$(command -v blood)
     fi
 fi
-"$BLOOD" --version | grep -q 'blood 0\.0\.24 ' || { echo 'Expected Blood 0.0.24' >&2; exit 1; }
+"$BLOOD" --version | grep -q 'blood 0\.0\.28 ' || { echo 'Expected Blood 0.0.28' >&2; exit 1; }
 cache=$(mktemp -d "${TMPDIR:-/tmp}/crumb-brigade.XXXXXXXX")
 trap 'rm -rf "$cache"' EXIT
 export BLOOD_DB="$cache/store" TMPDIR="$cache/tmp" XDG_CACHE_HOME="$cache/cache"

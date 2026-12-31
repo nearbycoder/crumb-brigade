@@ -66,7 +66,7 @@ npm start
 
 Open [the local site](http://127.0.0.1:43877/crumb-brigade/). Set `PORT` to pick another port. GitHub Pages serves `main` from `/docs` under the same project prefix.
 
-For development, install [Blood](https://blood-lang.org/) **0.0.24**, Clang, the WebAssembly linker `wasm-ld` and Node.js 22+. Use an absolute `BLOOD` path if the compiler is outside `~/.blood/toolchains/v0.0.24/` and your PATH. Set `BLOOD_CC` and `BLOOD_WASM_LD` for non-default LLVM locations. Run these from the repository root.
+For development, install [Blood](https://blood-lang.org/) **0.0.28**, Clang, the WebAssembly linker `wasm-ld` and Node.js 22+. Use an absolute `BLOOD` path if the compiler is outside `~/.blood/toolchains/v0.0.28/` and your PATH. Set `BLOOD_CC` and `BLOOD_WASM_LD` for non-default LLVM locations. Run these from the repository root.
 
 ```sh
 npm ci

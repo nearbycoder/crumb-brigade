@@ -38,6 +38,6 @@ The Silver Cloche speaks through written dialogue and a metallic slam. [sound.mj
 
 ## Third-party software and type
 
-- [Blood](https://github.com/anomalyco/blood) 0.0.24 compiles the simulation. Its [MIT notice](docs/play/BLOOD-LICENSE.txt) and accompanying [Unicode notice](docs/play/UNICODE-LICENSE.txt) are shipped alongside the Wasm. No downloaded gameplay libraries are needed by the browser.
+- [Blood](https://github.com/anomalyco/blood) 0.0.28 compiles the simulation. Its [MIT notice](docs/play/BLOOD-LICENSE.txt) and accompanying [Unicode notice](docs/play/UNICODE-LICENSE.txt) are shipped alongside the Wasm. No downloaded gameplay libraries are needed by the browser.
 - [Fraunces](docs/assets/fonts/fraunces.txt), [Nunito](docs/assets/fonts/nunito.txt) and [Berkshire Swash](docs/assets/fonts/berkshire-swash.txt) are unmodified Latin WOFF2 builds distributed by [Fontsource](https://fontsource.org/). Each link opens the corresponding copyright and SIL Open Font License 1.1 notice. [The font copier](tools/fonts.mjs) takes the exact files from the locked packages.
 - Playwright and axe-core are development dependencies. ImageMagick and FFmpeg are local export tools. None is linked into the live JavaScript or Wasm. The game and site code use the [MIT license](LICENSE). Original media is [CC BY 4.0 where rights permit](MEDIA.md).
